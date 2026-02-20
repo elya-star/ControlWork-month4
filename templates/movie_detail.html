@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ movie.title }}</title>
+</head>
+<body>
+    <div>
+        {% if user.is_authenticated %}
+            <p>Привет, {{ user.username }} | <a href="{% url 'cineboard:logout' %}">Выйти</a></p>
+        {% else %}
+            <p><a href="{% url 'cineboard:login' %}">Вход</a> | <a href="{% url 'cineboard:register' %}">Регистрация</a></p>
+        {% endif %}
+        <a href="{% url 'cineboard:movie_list' %}">Назад к списку</a>
+    </div>
+    
+    <hr>
+    
+    <center>
+        <h1>{{ movie.title }}</h1>
+        
+        <div style="border: 1px solid black; margin: 10px; padding: 20px; width: 600px; text-align: left;">
+            <p><strong>Жанр:</strong> {{ movie.genre.name|default:"Не указан" }}</p>
+            <p><strong>Дата выхода:</strong> {{ movie.release_date }}</p>
+            <p><strong>Рейтинг:</strong> {{ movie.rating }}</p>
+            
+            <p><strong>Описание:</strong></p>
+            <p>{{ movie.description|linebreaks }}</p>
+            
+            <p><strong>Теги:</strong></p>
+            <p>
+                {% for tag in movie.tags.all %}
+                    {{ tag.name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    Нет тегов
+                {% endfor %}
+            </p>
+            
+            <p><small>Добавлен: {{ movie.created_at }}</small></p>
+            <p><small>Обновлен: {{ movie.updated_at }}</small></p>
+            
+            {% if user.is_authenticated %}
+                <br>
+                <a href="{% url 'cineboard:movie_edit' movie.pk %}">
+                    <button>Изменить фильм</button>
+                </a>
+                <a href="{% url 'cineboard:movie_delete' movie.pk %}">
+                    <button>Удалить фильм</button>
+                </a>
+            {% endif %}
+        </div>
+        
+        <br>
+        <hr>
+        
+        <h2>Комментарии ({{ comments.count }})</h2>
+        
+        {% if user.is_authenticated %}
+            <div style="border: 1px solid black; margin: 10px; padding: 10px; width: 600px;">
+                <h3>Оставить комментарий</h3>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ comment_form.as_p }}
+                    <button type="submit">Отправить</button>
+                </form>
+            </div>
+        {% else %}
+            <p><a href="{% url 'cineboard:login' %}">Войдите</a>, чтобы оставить комментарий.</p>
+        {% endif %}
+        
+        <br>
+        
+        {% if comments %}
+            {% for comment in comments %}
+                <div style="border: 1px solid gray; margin: 10px; padding: 10px; width: 600px; text-align: left;">
+                    <p><strong>{{ comment.user.username }}</strong> | <small>{{ comment.created_at }}</small></p>
+                    <p>{{ comment.text|linebreaks }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Пока нет комментариев. Будьте первым!</p>
+        {% endif %}
+    </center>
+</body>
+</html>

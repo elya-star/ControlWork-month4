@@ -1,0 +1,19 @@
+<center>
+    <h1>Авторизация</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <table>
+            {{ form.as_table }}
+        </table>
+        
+        <br>
+        <button type="submit">Войти</button>
+    </form>
+    
+    <br>
+    <a href="{% url 'cineboard:register' %}">Нет аккаунта?</a>
+    <br>
+    <a href="{% url 'cineboard:movie_list' %}">Вернуться на главную</a>
+</center>

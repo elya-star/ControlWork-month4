@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if object %}Редактирование{% else %}Добавление{% endif %} фильма</title>
+</head>
+<body>
+    <div>
+        {% if user.is_authenticated %}
+            <p>Привет, {{ user.username }} | <a href="{% url 'cineboard:logout' %}">Выйти</a></p>
+        {% endif %}
+        <a href="{% url 'cineboard:movie_list' %}">← Назад к списку</a>
+    </div>
+    
+    <hr>
+    
+    <center>
+        <h1>{% if object %}Редактирование фильма{% else %}Добавление нового фильма{% endif %}</h1>
+        
+        <div style="border: 1px solid black; margin: 10px; padding: 20px; width: 500px;">
+            <form method="post">
+                {% csrf_token %}
+                
+                <table>
+                    {{ form.as_table }}
+                </table>
+                
+                <br>
+                <button type="submit">
+                    {% if object %}Сохранить изменения{% else %}Добавить фильм{% endif %}
+                </button>
+                <a href="{% url 'cineboard:movie_list' %}">
+                    <button type="button">Отмена</button>
+                </a>
+            </form>
+        </div>
+    </center>
+</body>
+</html>

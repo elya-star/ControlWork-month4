@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Удаление фильма</title>
+</head>
+<body>
+    <div>
+        {% if user.is_authenticated %}
+            <p>Привет, {{ user.username }} | <a href="{% url 'cineboard:logout' %}">Выйти</a></p>
+        {% endif %}
+        <a href="{% url 'cineboard:movie_list' %}">← Назад к списку</a>
+    </div>
+    
+    <hr>
+    
+    <center>
+        <h1>Подтверждение удаления</h1>
+        
+        <div style="border: 1px solid red; margin: 10px; padding: 20px; width: 500px;">
+            <p><strong>Внимание!</strong> Это действие нельзя отменить.</p>
+            
+            <p>Вы уверены, что хотите удалить фильм:</p>
+            
+            <div style="border: 1px solid gray; margin: 10px; padding: 10px;">
+                <h3>{{ object.title }}</h3>
+                <p><strong>Жанр:</strong> {{ object.genre.name|default:"Не указан" }}</p>
+                <p><strong>Рейтинг:</strong> {{ object.rating }}</p>
+                <p><strong>Дата выхода:</strong> {{ object.release_date }}</p>
+            </div>
+            
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" style="background-color: red; color: white;">Да, удалить</button>
+                <a href="{% url 'cineboard:movie_detail' object.pk %}">
+                    <button type="button">Отмена</button>
+                </a>
+            </form>
+        </div>
+    </center>
+</body>
+</html>
